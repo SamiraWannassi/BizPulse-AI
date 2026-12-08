@@ -16,21 +16,25 @@ st.markdown("""
 
 html, body, [class*="css"] {
     font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #0f172a;
 }
 
-/* Fond subtil et moderne */
+/* Fond clair, lumineux et moderne */
 .stApp {
-    background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent 40%),
-                radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.07), transparent 40%),
-                #0b0f19;
-    color: #f1f5f9;
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    color: #0f172a;
 }
 
-/* Animation d'apparition fluide des sections */
+/* Forcer la lisibilité de tous les textes et labels */
+h1, h2, h3, h4, p, label, .stMarkdown, .stRadio label, .stCheckbox label {
+    color: #0f172a !important;
+}
+
+/* Animation d'entrée fluide */
 @keyframes fadeSlideUp {
     0% {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(12px);
     }
     100% {
         opacity: 1;
@@ -39,109 +43,131 @@ html, body, [class*="css"] {
 }
 
 .block-container {
-    animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: fadeSlideUp 0.5s ease-out;
     padding-top: 2rem !important;
 }
 
-/* Hero Banner animé */
+/* Hero Banner lumineux et attractif */
 .biz-hero {
-    background: linear-gradient(120deg, rgba(99, 102, 241, 0.18), rgba(139, 92, 246, 0.14), rgba(14, 165, 233, 0.14));
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(125deg, #ffffff 0%, #eef2ff 55%, #e0e7ff 100%);
+    border: 1px solid #c7d2fe;
     border-radius: 18px;
-    padding: 20px 24px;
-    margin-bottom: 22px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    transition: transform 0.25s ease, border-color 0.25s ease;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .biz-hero:hover {
     transform: translateY(-2px);
-    border-color: rgba(129, 140, 248, 0.45);
+    box-shadow: 0 14px 30px rgba(79, 70, 229, 0.14);
 }
 
 .biz-badge {
     display: inline-block;
-    padding: 4px 12px;
+    padding: 5px 12px;
     border-radius: 999px;
     font-size: 12px;
-    font-weight: 600;
-    background: rgba(99, 102, 241, 0.2);
-    color: #a5b4fc;
-    border: 1px solid rgba(129, 140, 248, 0.35);
-    margin-bottom: 8px;
-    animation: pulseGlow 2.6s infinite;
+    font-weight: 700;
+    background: #4f46e5;
+    color: #ffffff !important;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+    animation: softPulse 2.8s infinite;
 }
 
-@keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.35); }
-    50% { box-shadow: 0 0 14px 2px rgba(99, 102, 241, 0.2); }
+@keyframes softPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.35); }
+    50% { box-shadow: 0 0 0 8px rgba(79, 70, 229, 0); }
 }
 
 .biz-title {
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 800;
     margin: 0;
-    background: linear-gradient(90deg, #ffffff, #c7d2fe, #6ee7b7);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #1e1b4b !important;
 }
 
 .biz-sub {
-    color: #94a3b8;
-    font-size: 14px;
+    color: #475569 !important;
+    font-size: 15px;
     margin-top: 6px;
     margin-bottom: 0;
 }
 
-/* Cartes de métriques modernes */
-[data-testid="stMetric"] {
-    background: rgba(17, 24, 39, 0.78);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 14px;
-    padding: 14px 16px;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+/* Formulaires & conteneurs en cartes blanches */
+[data-testid="stForm"], [data-testid="stMetric"] {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    padding: 18px 20px !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 [data-testid="stMetric"]:hover {
     transform: translateY(-3px);
-    border-color: rgba(99, 102, 241, 0.45);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.10) !important;
 }
 
-/* Boutons stylés avec effet hover */
-.stButton > button, .stDownloadButton > button {
-    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+/* Inputs clairs et bien délimités */
+.stTextInput input, .stTextArea textarea, .stNumberInput input,
+.stSelectbox div[data-baseweb="select"] > div {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    transition: all 0.2s ease !important;
+}
+
+.stTextInput input:focus, .stTextArea textarea:focus {
+    background-color: #ffffff !important;
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+}
+
+/* Boutons modernes avec animation au survol */
+.stButton > button, .stDownloadButton > button, [data-testid="stFormSubmitButton"] > button {
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%) !important;
     color: #ffffff !important;
     border: none !important;
     border-radius: 10px !important;
     font-weight: 600 !important;
-    padding: 0.55rem 1.15rem !important;
-    transition: all 0.22s ease !important;
-    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35) !important;
+    padding: 0.55rem 1.25rem !important;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25) !important;
+    transition: all 0.2s ease !important;
 }
 
-.stButton > button:hover, .stDownloadButton > button:hover {
-    transform: translateY(-2px) scale(1.01) !important;
-    box-shadow: 0 8px 22px rgba(99, 102, 241, 0.5) !important;
+.stButton > button:hover, .stDownloadButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35) !important;
 }
 
-/* Inputs & zones de texte */
-.stTextInput input, .stTextArea textarea, .stSelectbox div[data-baseweb="select"] > div {
-    border-radius: 10px !important;
-    border-color: rgba(148, 163, 184, 0.22) !important;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+/* Onglets (Tabs) */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    background-color: #e2e8f0;
+    padding: 5px;
+    border-radius: 12px;
 }
 
-.stTextInput input:focus, .stTextArea textarea:focus {
-    border-color: #818cf8 !important;
-    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2) !important;
+.stTabs [data-baseweb="tab"] {
+    border-radius: 9px;
+    color: #334155 !important;
+    font-weight: 600;
+    padding: 8px 16px;
 }
 
-/* Sidebar */
+.stTabs [aria-selected="true"] {
+    background-color: #ffffff !important;
+    color: #4f46e5 !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+/* Sidebar claire et nette */
 section[data-testid="stSidebar"] {
-    background: #070b14 !important;
-    border-right: 1px solid rgba(148, 163, 184, 0.12);
+    background: #ffffff !important;
+    border-right: 1px solid #e2e8f0;
 }
 </style>
 """, unsafe_allow_html=True)
