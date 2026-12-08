@@ -1,150 +1,167 @@
 import streamlit as st
-import sqlite3
 import pandas as pd
-from datetime import datetime
 from google import genai
+import os
+from datetime import datetime
 
-# ----------------- Database Setup -----------------
-def init_db():
-    conn = sqlite3.connect("database.db")
-    cursor = conn.cursor()
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS leads (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            client_name TEXT,
-            company TEXT,
-            message TEXT,
-            sentiment TEXT,
-            score TEXT,
-            date TEXT
-        )
-    """)
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS quotations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            client_name TEXT,
-            service_details TEXT,
-            amount REAL,
-            date TEXT
-        )
-    """)
-    conn.commit()
-    conn.close()
 
-# ----------------- AI Helper via Gemini -----------------
 def get_gemini_client():
-    # Ya9ra el clé men Streamlit Secrets wella mel environment variable bil aman
-    api_key = st.secrets.get("GEMINI_API_KEY")
+    api_key = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        return None
     return genai.Client(api_key=api_key)
 
-def analyze_lead_with_ai(message):
-    try:
-        client = get_gemini_client()
-        prompt = f"""
-        Analyze this customer message for a commercial CRM:
-        "{message}"
-        
-        Provide the output strictly in this format without markdown code blocks:
-        Sentiment: [Positive / Neutral / Negative]
-        Lead Score: [Hot / Warm / Cold]
-        """
-        response = client.models.generate_content(
-            model='gemini-2.5-flash',
-            contents=prompt
-        )
-        return response.text
-    except Exception as e:
-        return f"Sentiment: Neutral\nLead Score: Warm (Error: {str(e)})"
 
-def generate_quotation_text(client_name, service):
-    try:
-        client = get_gemini_client()
-        prompt = f"Write a professional commercial quotation proposal in French for client {client_name} regarding the service/product: {service}. Keep it concise and punchy."
-        response = client.models.generate_content(
-            model='gemini-2.5-flash',
-            contents=prompt
-        )
-        return response.text
-    except Exception as e:
-        return f"Erreur de génération IA: {str(e)}"
+def init_crm_state():
+    if "crm_leads" not in st.session_state:
+        st.session_state.crm_leads = [
+            {
+                "Date": "2026-12-01",
+                "Client": "Karim Mansouri",
+                "Entreprise": "Tunis Tech SARL",
+                "Besoin": "Tableau de bord ventes & automatisation relances",
+                "Budget_DT": 2400.000,
+                "Statut": "Qualifié"
+            },
+            {
+                "Date": "2026-12-05",
+                "Client": "Sonia Trabelsi",
+                "Entreprise": "Medina Distribution",
+                "Besoin": "Nettoyage base clients & requêtes SQL",
+                "Budget_DT": 1650.000,
+                "Statut": "En discussion"
+            }
+        ]
 
-# ----------------- UI Component -----------------
+
 def render_crm():
-    init_db()
-    st.title("🤝 Smart CRM & AI Sales Assistant")
-    st.write("Gérez vos prospects, analysez leurs intentions par IA et créez des devis instantanés.")
+    init_crm_state()
 
-    tab1, tab2, tab3 = st.tabs(["📥 Nouveaux Prospects", "📊 Pipeline & Leads", "📄 Générateur de Devis"])
+    st.markdown("### 🤝 Smart CRM & AI Sales Assistant")
+    st.caption("Qualifiez vos prospects, suivez votre pipeline en **DT** et préparez vos offres et relances.")
 
-    # --- TAB 1: Add & Analyze Lead ---
+    tab1, tab2, tab3 = st.tabs([
+        "📥 Nouveaux Prospects",
+        "📊 Pipeline & Leads",
+        "✉️ Générateur d'Offre & Relance"
+    ])
+
     with tab1:
         st.subheader("Analyser un message client avec l'IA")
-        with st.form("lead_form"):
-            client_name = st.text_input("Nom du Client / Contact")
-            company = st.text_input("Entreprise")
-            message = st.text_area("Message / Demande du client")
-            submitted = st.form_submit_button("Analyser et Enregistrer")
+        with st.form("crm_lead_form", clear_on_submit=True):
+            col1, col2 = st.columns(2)
+            with col1:
+                client_name = st.text_input("Nom du Client / Contact", placeholder="Ex: Youssef Gharbi")
+                company = st.text_input("Entreprise", placeholder="Ex: Carthage Logistics")
+            with col2:
+                budget_dt = st.number_input(
+                    "Budget estimé (DT)",
+                    min_value=0.0,
+                    value=1500.000,
+                    step=100.000,
+                    format="%.3f"
+                )
+                statut = st.selectbox("Statut initial", ["Nouveau", "Qualifié", "En discussion", "Gagné"])
 
-            if submitted and client_name and message:
-                with st.spinner("Analyse par l'IA en cours..."):
-                    ai_result = analyze_lead_with_ai(message)
-                    
-                    # Parse simple result
-                    sentiment = "Neutral"
-                    score = "Warm"
-                    for line in ai_result.split("\n"):
-                        if "Sentiment:" in line:
-                            sentiment = line.replace("Sentiment:", "").strip()
-                        if "Lead Score:" in line:
-                            score = line.replace("Lead Score:", "").strip()
+            message = st.text_area(
+                "Message / Demande du client",
+                placeholder="Collez ici l'email ou le message du client..."
+            )
+            submitted = st.form_submit_button("Analyser et ajouter au pipeline")
 
-                    # Save to DB
-                    conn = sqlite3.connect("database.db")
-                    cursor = conn.cursor()
-                    cursor.execute(
-                        "INSERT INTO leads (client_name, company, message, sentiment, score, date) VALUES (?, ?, ?, ?, ?, ?)",
-                        (client_name, company, message, sentiment, score, datetime.now().strftime("%Y-%m-%d %H:%M"))
-                    )
-                    conn.commit()
-                    conn.close()
+        if submitted:
+            if not client_name.strip() or not message.strip():
+                st.warning("Veuillez renseigner au moins le nom du client et son message.")
+            else:
+                client = get_gemini_client()
+                ai_summary = message.strip()
 
-                    st.success("Lead analysé et enregistré avec succès !")
-                    st.info(f"**Résultat IA:**\n\n{ai_result}")
+                if client:
+                    with st.spinner("Analyse du message par l'IA..."):
+                        prompt = (
+                            "Tu es un assistant commercial B2B en Tunisie. Résume cette demande client en 1 phrase claire "
+                            "et précise son besoin principal + niveau d'urgence.\n\n"
+                            f"Client : {client_name} ({company})\n"
+                            f"Message : {message}"
+                        )
+                        try:
+                            res = client.models.generate_content(
+                                model="gemini-2.5-flash",
+                                contents=prompt
+                            )
+                            if res.text:
+                                ai_summary = res.text.strip()
+                        except Exception as e:
+                            st.info(f"Ajout direct effectué (note IA : {e})")
 
-    # --- TAB 2: View Leads Pipeline ---
+                st.session_state.crm_leads.append({
+                    "Date": datetime.now().strftime("%Y-%m-%d"),
+                    "Client": client_name.strip(),
+                    "Entreprise": company.strip() or "Non précisée",
+                    "Besoin": ai_summary,
+                    "Budget_DT": float(budget_dt),
+                    "Statut": statut
+                })
+                st.success(f"Prospect '{client_name}' ajouté au pipeline.")
+
     with tab2:
-        st.subheader("Pipeline des Prospects")
-        conn = sqlite3.connect("database.db")
-        df_leads = pd.read_sql_query("SELECT * FROM leads ORDER BY id DESC", conn)
-        conn.close()
+        df_leads = pd.DataFrame(st.session_state.crm_leads)
+        total_pipeline = df_leads["Budget_DT"].sum() if not df_leads.empty else 0.0
+        nb_leads = len(df_leads)
+        nb_qualifies = int((df_leads["Statut"] == "Qualifié").sum()) if not df_leads.empty else 0
+
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Prospects suivis", nb_leads)
+        m2.metric("Prospects qualifiés", nb_qualifies)
+        m3.metric("Potentiel pipeline", f"{total_pipeline:.3f} DT")
+
+        st.dataframe(df_leads, use_container_width=True)
 
         if not df_leads.empty:
-            st.dataframe(df_leads, use_container_width=True)
-        else:
-            st.warning("Aucun prospect enregistré pour le moment.")
+            csv_export = df_leads.to_csv(index=False).encode("utf-8")
+            st.download_button(
+                label="📥 Exporter le pipeline (CSV)",
+                data=csv_export,
+                file_name="bizpulse_pipeline_crm.csv",
+                mime="text/csv"
+            )
 
-    # --- TAB 3: Quotation Generator ---
     with tab3:
-        st.subheader("Générateur Automatique de Devis")
-        with st.form("quote_form"):
-            q_client = st.text_input("Nom du Client pour le Devis")
-            q_service = st.text_area("Détails de la prestation / produits demandés")
-            q_amount = st.number_input("Montant Estimé (TND / EUR)", min_value=0.0, step=10.0)
-            q_submitted = st.form_submit_button("Générer la Proposition Commerciale")
+        st.subheader("Préparer une proposition commerciale & un message de relance")
+        c1, c2 = st.columns(2)
+        with c1:
+            offre_client = st.text_input("Destinataire", placeholder="Ex: Karim Mansouri — Tunis Tech SARL")
+            offre_montant = st.number_input("Montant proposé (DT)", min_value=0.0, value=2400.000, step=50.000, format="%.3f")
+        with c2:
+            offre_delai = st.text_input("Délai estimé", value="7 jours ouvrables")
+            type_texte = st.selectbox("Type de rédaction", ["Proposition commerciale structurée", "Message de relance poli"])
 
-            if q_submitted and q_client:
-                with st.spinner("Rédaction du devis par l'IA..."):
-                    proposal = generate_quotation_text(q_client, q_service)
-                    
-                    st.markdown("### 📋 Proposition Commerciale Générée")
-                    st.markdown(proposal)
-                    
-                    # Save quotation
-                    conn = sqlite3.connect("database.db")
-                    cursor = conn.cursor()
-                    cursor.execute(
-                        "INSERT INTO quotations (client_name, service_details, amount, date) VALUES (?, ?, ?, ?)",
-                        (q_client, q_service, q_amount, datetime.now().strftime("%Y-%m-%d"))
+        offre_details = st.text_area(
+            "Périmètre & livrables inclus",
+            placeholder="Ex: Connexion données, tableaux de bord interactifs, formation rapide et support..."
+        )
+
+        if st.button("Générer avec l'IA"):
+            client = get_gemini_client()
+            if not client:
+                st.error("Clé GEMINI_API_KEY manquante dans les Secrets Streamlit.")
+            elif not offre_details.strip():
+                st.warning("Veuillez décrire le périmètre ou la demande.")
+            else:
+                with st.spinner("Rédaction en cours..."):
+                    prompt = (
+                        f"Rédige en français professionnel et clair : {type_texte}.\n"
+                        f"Client : {offre_client or 'Client'}\n"
+                        f"Montant : {offre_montant:.3f} DT\n"
+                        f"Délai : {offre_delai}\n"
+                        f"Détails : {offre_details}\n"
+                        "Utilise une mise en forme soignée, sans jargon inutile."
                     )
-                    conn.commit()
-                    conn.close()
+                    try:
+                        response = client.models.generate_content(
+                            model="gemini-2.5-flash",
+                            contents=prompt
+                        )
+                        st.markdown(response.text)
+                    except Exception as e:
+                        st.error(f"Erreur API Gemini : {e}")
