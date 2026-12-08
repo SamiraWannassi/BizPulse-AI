@@ -32,7 +32,7 @@ def get_gemini_client():
     return genai.Client(api_key=api_key)
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, ttl=1800)  # les fichiers importés sont retirés du cache après 30 min
 def load_file(data: bytes, filename: str) -> pd.DataFrame:
     if filename.lower().endswith(".csv"):
         try:
