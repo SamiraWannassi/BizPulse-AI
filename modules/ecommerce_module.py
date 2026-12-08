@@ -10,17 +10,17 @@ def get_gemini_client():
 
 def render_ecommerce():
     st.title("🛒 E-Commerce Catalog & Pricing Hub")
-    st.markdown("Calculez vos marges, simulez vos prix de vente et générez des fiches produits optimisées par IA.")
+    st.markdown("Calculez vos marges en **TND (DT)**, simulez vos prix de vente et générez des fiches produits optimisées par IA.")
 
-    tab1, tab2 = st.tabs(["💰 Simulateur Prix & Marge", "✍️ Générateur Fiche Produit IA"])
+    tab1, tab2 = st.tabs(["💰 Simulateur Prix & Marge (DT)", "✍️ Générateur Fiche Produit IA"])
 
     with tab1:
-        st.subheader("Calculateur de rentabilité produit")
+        st.subheader("Calculateur de rentabilité produit (Dinar Tunisien)")
         col1, col2 = st.columns(2)
 
         with col1:
-            cout_achat = st.number_input("Coût d'achat / fabrication unitaire", min_value=0.0, value=25.0, step=1.0)
-            frais_logistique = st.number_input("Frais livraison / emballage / pub par unité", min_value=0.0, value=8.0, step=0.5)
+            cout_achat = st.number_input("Coût d'achat / fabrication unitaire (DT)", min_value=0.0, value=25.000, step=0.500, format="%.3f")
+            frais_logistique = st.number_input("Frais livraison / emballage / pub par unité (DT)", min_value=0.0, value=8.000, step=0.500, format="%.3f")
             tva_pct = st.number_input("TVA / taxes (%)", min_value=0.0, max_value=100.0, value=19.0, step=1.0)
 
         with col2:
@@ -35,10 +35,10 @@ def render_ecommerce():
 
         st.divider()
         m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Coût de revient", f"{cout_revient:.2f}")
-        m2.metric("Prix conseillé HT", f"{prix_ht:.2f}")
-        m3.metric("Prix conseillé TTC", f"{prix_ttc:.2f}")
-        m4.metric(f"Bénéfice HT ({quantite} u.)", f"{benefice_total:.2f}")
+        m1.metric("Coût de revient", f"{cout_revient:.3f} DT")
+        m2.metric("Prix conseillé HT", f"{prix_ht:.3f} DT")
+        m3.metric("Prix conseillé TTC", f"{prix_ttc:.3f} DT")
+        m4.metric(f"Bénéfice HT ({quantite} u.)", f"{benefice_total:.3f} DT")
 
     with tab2:
         st.subheader("Rédaction automatique de fiche produit")
