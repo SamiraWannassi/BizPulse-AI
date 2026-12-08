@@ -4,7 +4,7 @@ from modules.data_sql_module import render_data_sql
 from modules.ecommerce_module import render_ecommerce
 
 st.set_page_config(
-    page_title="BizPulse AI — Odoo-Style Suite",
+    page_title="BizPulse AI — Enterprise Suite",
     page_icon="⚡",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -19,107 +19,110 @@ st.markdown("""
 
 html, body, [class*="css"] {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    color: #111827;
+    color: #0f172a;
 }
 
-/* Fond clair type ERP Odoo */
+/* Fond clair, frais et moderne */
 .stApp {
-    background: linear-gradient(180deg, #f9fafb 0%, #f3f4f6 100%);
-    color: #111827;
+    background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 55%, #e2e8f0 100%);
+    color: #0f172a;
 }
 
+/* Marge supérieure suffisante bch barre Streamlit ma t-ghattich el barre mta3na */
 .block-container {
     max-width: 1220px;
-    padding-top: 1.1rem !important;
+    padding-top: 2.8rem !important;
     padding-bottom: 3rem !important;
 }
 
-/* Barre supérieure prune foncé type Odoo + touche Tunisie */
-.odoo-topbar {
-    background: linear-gradient(90deg, #714B67 0%, #583850 100%);
+/* Barre supérieure claire et bien visible */
+.top-announce {
+    background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
     color: #ffffff;
-    padding: 9px 18px;
-    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 11px 18px;
+    border-radius: 13px;
     margin-bottom: 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
-    box-shadow: 0 4px 0 #3f2639, 0 8px 18px rgba(113, 75, 103, 0.22);
+    box-shadow: 0 4px 0 #172554, 0 8px 18px rgba(37, 99, 235, 0.2);
 }
 
-.odoo-topbar div, .odoo-topbar span, .odoo-topbar strong {
+.top-announce div, .top-announce span, .top-announce strong {
     color: #ffffff !important;
 }
 
-.tn-pill {
+.tn-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     background: rgba(255, 255, 255, 0.16);
     border: 1px solid rgba(255, 255, 255, 0.28);
-    padding: 3px 10px;
-    border-radius: 7px;
+    padding: 4px 10px;
+    border-radius: 8px;
     font-size: 12px;
     font-weight: 700;
 }
 
-/* Sidebar Odoo claire */
+/* Sidebar 3al isar */
 section[data-testid="stSidebar"] {
     background: #ffffff !important;
-    border-right: 1px solid #e5e7eb !important;
+    border-right: 1px solid #cbd5e1 !important;
 }
 
 section[data-testid="stSidebar"] .block-container {
-    padding-top: 1.1rem !important;
+    padding-top: 2.2rem !important;
 }
 
-.odoo-brand-box {
-    background: #faf7fa;
-    border: 1px solid #e7dce5;
-    border-left: 4px solid #714B67;
-    border-radius: 12px;
-    padding: 13px 14px;
+.brand-card {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid #2563eb;
+    border-radius: 13px;
+    padding: 14px;
     margin-bottom: 16px;
-    box-shadow: 0 3px 0 #e7dce5;
+    box-shadow: 0 3px 0 #bfdbfe;
 }
 
-.odoo-brand-title {
-    font-size: 19px;
+.brand-title {
+    font-size: 20px;
     font-weight: 800;
-    color: #583850 !important;
+    color: #1e3a8a !important;
     margin: 0;
 }
 
-.odoo-brand-sub {
-    font-size: 12px;
+.brand-sub {
+    font-size: 12.5px;
     font-weight: 600;
-    color: #4b5563 !important;
-    margin: 3px 0 0 0;
+    color: #475569 !important;
+    margin: 4px 0 0 0;
 }
 
-.odoo-nav-label {
-    font-size: 11px;
+.nav-title {
+    font-size: 11.5px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: #6b7280 !important;
+    letter-spacing: 0.06em;
+    color: #475569 !important;
     margin: 10px 0 10px 2px;
 }
 
-/* Boutons 3D Pro style Odoo (Prune / Teal) */
+/* Boutons 3D Pro bleu clair / bleu roi */
 .stButton > button,
 .stDownloadButton > button,
 [data-testid="stFormSubmitButton"] > button {
-    background: linear-gradient(180deg, #875A7B 0%, #714B67 100%) !important;
+    background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
     color: #ffffff !important;
-    border: 1px solid #583850 !important;
-    border-radius: 10px !important;
+    border: 1px solid #1d4ed8 !important;
+    border-radius: 12px !important;
     font-weight: 700 !important;
     font-size: 14px !important;
-    padding: 0.58rem 1.15rem !important;
-    box-shadow: 0 4px 0 #472c40, 0 8px 16px rgba(113, 75, 103, 0.22) !important;
+    padding: 0.6rem 1.2rem !important;
+    box-shadow: 0 4px 0 #1e40af, 0 8px 16px rgba(37, 99, 235, 0.22) !important;
     transform: translateY(0px) !important;
     transition: all 0.12s ease !important;
 }
@@ -127,17 +130,17 @@ section[data-testid="stSidebar"] .block-container {
 .stButton > button:hover,
 .stDownloadButton > button:hover,
 [data-testid="stFormSubmitButton"] > button:hover {
-    background: linear-gradient(180deg, #966689 0%, #7c5271 100%) !important;
+    background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%) !important;
     color: #ffffff !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 6px 0 #472c40, 0 12px 20px rgba(113, 75, 103, 0.28) !important;
+    box-shadow: 0 6px 0 #1e40af, 0 12px 20px rgba(37, 99, 235, 0.28) !important;
 }
 
 .stButton > button:active,
 .stDownloadButton > button:active,
 [data-testid="stFormSubmitButton"] > button:active {
     transform: translateY(3px) !important;
-    box-shadow: 0 1px 0 #472c40, 0 3px 6px rgba(113, 75, 103, 0.2) !important;
+    box-shadow: 0 1px 0 #1e40af, 0 3px 6px rgba(37, 99, 235, 0.2) !important;
 }
 
 section[data-testid="stSidebar"] .stButton > button {
@@ -147,73 +150,72 @@ section[data-testid="stSidebar"] .stButton > button {
     margin-bottom: 8px !important;
 }
 
-/* Header fiche type formulaire Odoo */
-.odoo-sheet-header {
+/* Header principal */
+.sheet-header {
     background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-top: 4px solid #017e84;
-    border-radius: 14px;
-    padding: 18px 24px;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid #2563eb;
+    border-radius: 15px;
+    padding: 20px 24px;
     margin-bottom: 18px;
-    box-shadow: 0 3px 0 #e5e7eb, 0 8px 20px rgba(17, 24, 39, 0.04);
+    box-shadow: 0 4px 0 #e2e8f0, 0 8px 20px rgba(15, 23, 42, 0.04);
 }
 
-.odoo-sheet-header h1 {
+.sheet-header h1 {
     font-size: 25px;
     font-weight: 800;
-    color: #111827 !important;
-    margin: 0 0 5px 0;
+    color: #0f172a !important;
+    margin: 0 0 6px 0;
 }
 
-.odoo-sheet-header p {
+.sheet-header p {
     font-size: 14px;
     font-weight: 500;
-    color: #4b5563 !important;
+    color: #334155 !important;
     margin: 0;
 }
 
-/* Cartes KPI / Formulaires / Inputs */
+/* Cartes, formulaires et inputs */
 [data-testid="stForm"], [data-testid="stMetric"] {
     background: #ffffff !important;
-    border: 1px solid #e5e7eb !important;
-    border-radius: 14px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 15px !important;
     padding: 16px 18px !important;
-    box-shadow: 0 3px 0 #e5e7eb, 0 6px 14px rgba(17, 24, 39, 0.03) !important;
+    box-shadow: 0 3px 0 #e2e8f0, 0 6px 14px rgba(15, 23, 42, 0.04) !important;
 }
 
 .stTextInput input, .stTextArea textarea, .stNumberInput input,
 .stSelectbox div[data-baseweb="select"] > div {
     background-color: #ffffff !important;
-    color: #111827 !important;
-    border: 1.5px solid #d1d5db !important;
-    border-radius: 9px !important;
+    color: #0f172a !important;
+    border: 1.5px solid #94a3b8 !important;
+    border-radius: 10px !important;
 }
 
 .stTextInput input:focus, .stTextArea textarea:focus {
-    border-color: #714B67 !important;
-    box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.15) !important;
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
 }
 
-/* Onglets style Odoo */
 .stTabs [data-baseweb="tab-list"] {
-    gap: 6px;
+    gap: 8px;
     background: #ffffff;
     padding: 6px;
     border-radius: 12px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #cbd5e1;
 }
 
 .stTabs [data-baseweb="tab"] {
-    border-radius: 8px;
-    color: #374151 !important;
+    border-radius: 9px;
+    color: #334155 !important;
     font-weight: 700;
     padding: 8px 16px;
 }
 
 .stTabs [aria-selected="true"] {
-    background: #f5eff4 !important;
-    color: #714B67 !important;
-    border-bottom: 2px solid #714B67 !important;
+    background: #eff6ff !important;
+    color: #1d4ed8 !important;
+    border-bottom: 2px solid #2563eb !important;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -248,30 +250,30 @@ MODULES = {
 
 with st.sidebar:
     st.markdown(
-        '<div class="odoo-brand-box">'
-        '<p class="odoo-brand-title">⚡ BizPulse AI</p>'
-        '<p class="odoo-brand-sub">ERP Modulaire • Tunisie</p>'
+        '<div class="brand-card">'
+        '<p class="brand-title">⚡ BizPulse AI</p>'
+        '<p class="brand-sub">Suite B2B & Data • Tunisie</p>'
         '</div>',
         unsafe_allow_html=True
     )
-    st.markdown('<div class="odoo-nav-label">Applications</div>', unsafe_allow_html=True)
+    st.markdown('<div class="nav-title">Modules</div>', unsafe_allow_html=True)
 
     for key, info in MODULES.items():
         is_active = st.session_state.active_module == key
         label = f"▸  {info['nav']}" if is_active else f"   {info['nav']}"
-        if st.button(label, key=f"odoo_nav_{key}", use_container_width=True):
+        if st.button(label, key=f"blue_nav_{key}", use_container_width=True):
             st.session_state.active_module = key
             st.rerun()
 
     st.divider()
     st.markdown("**État du service**")
-    st.success("● Moteur IA Actif")
+    st.success("● IA Gemini Connectée")
 
 st.markdown(
-    f'<div class="odoo-topbar">'
-    f'<div>⚡ <strong>BizPulse AI</strong> — Suite Métier CRM, Data &amp; E-Commerce</div>'
+    f'<div class="top-announce">'
+    f'<div>⚡ <strong>BizPulse AI Suite</strong> — CRM Intelligent, Data &amp; SQL, E-Commerce</div>'
     f'<div style="display:flex;align-items:center;gap:12px;">'
-    f'<span class="tn-pill">{TN_FLAG_SVG} TN • FR / AR</span>'
+    f'<span class="tn-badge">{TN_FLAG_SVG} TN • FR / AR</span>'
     f'<span style="font-size:12px;">Devise : <strong>TND (DT)</strong></span>'
     f'</div>'
     f'</div>',
@@ -281,7 +283,7 @@ st.markdown(
 current = MODULES[st.session_state.active_module]
 
 st.markdown(
-    f'<div class="odoo-sheet-header">'
+    f'<div class="sheet-header">'
     f'<h1>{current["title"]}</h1>'
     f'<p>{current["desc"]}</p>'
     f'</div>',
