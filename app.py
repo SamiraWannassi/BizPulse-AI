@@ -28,7 +28,6 @@ html, body, [class*="css"] {
     color: #0f172a;
 }
 
-/* Marge supérieure suffisante bch barre Streamlit ma t-ghattich el barre mta3na */
 .block-container {
     max-width: 1220px;
     padding-top: 2.8rem !important;
@@ -220,13 +219,13 @@ section[data-testid="stSidebar"] .stButton > button {
 </style>
 """, unsafe_allow_html=True)
 
+# Drapeau Tunisien authentique (cercle blanc + croissant rouge décalé à droite + étoile rouge)
 TN_FLAG_SVG = (
     '<svg width="20" height="14" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" style="border-radius:2px;vertical-align:middle;">'
     '<rect width="30" height="20" fill="#E70013"/>'
-    '<circle cx="15" cy="10" r="5" fill="#FFFFFF"/>'
-    '<circle cx="16.2" cy="10" r="3.8" fill="#E70013"/>'
-    '<polygon points="17.2,10 15.1,10.7 15.1,9.3" fill="#FFFFFF"/>'
-    '<circle cx="16.8" cy="10" r="1.4" fill="#FFFFFF"/>'
+    '<circle cx="14.5" cy="10" r="5.2" fill="#FFFFFF"/>'
+    '<circle cx="15.7" cy="10" r="3.9" fill="#E70013"/>'
+    '<polygon points="17.6,7.8 18.1,9.3 19.7,9.3 18.4,10.2 18.9,11.7 17.6,10.8 16.3,11.7 16.8,10.2 15.5,9.3 17.1,9.3" fill="#E70013"/>'
     '</svg>'
 )
 
@@ -234,7 +233,7 @@ MODULES = {
     "crm": {
         "nav": "🤝  Smart CRM & IA",
         "title": "Smart CRM & AI Sales Assistant",
-        "desc": "Qualification des prospects, suivi commercial et génération rapide de devis."
+        "desc": "Qualification des prospects et suivi commercial intelligent."
     },
     "data": {
         "nav": "📊  Data Cleaner & SQL",
