@@ -216,6 +216,21 @@ section[data-testid="stSidebar"] button[kind="primary"] {
     color: #1d4ed8 !important;
     border-bottom: 2px solid #2563eb !important;
 }
+
+/* ---------- Pied de page ---------- */
+.app-footer {
+    margin-top: 48px;
+    padding: 18px 4px 6px 4px;
+    border-top: 1px solid #cbd5e1;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #475569 !important;
+}
+
+.app-footer strong {
+    color: #1e293b !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -259,10 +274,6 @@ with st.sidebar:
             st.session_state.active_module = key
             st.rerun()
 
-    st.divider()
-    st.markdown("**État du service**")
-    st.success("● IA Gemini Connectée")
-
 st.markdown(
     f'<div class="top-announce">'
     f'<div>⚡ <strong>BizPulse AI</strong> — Business Operations &amp; Analytics Suite</div>'
@@ -283,3 +294,13 @@ elif st.session_state.active_module == "data":
     render_data_sql()
 elif st.session_state.active_module == "ecom":
     render_ecommerce()
+
+st.markdown(
+    '<div class="app-footer">'
+    '<div><strong>© 2026 BizPulse AI</strong>. Tous droits réservés.</div>'
+    '<div>🔒 Vos données ne sont pas enregistrées dans une base de données : elles restent dans votre session. '
+    'Les textes envoyés à l\'IA (messages clients, demandes SQL, fiches produits) sont traités par l\'API Google Gemini. '
+    'Évitez d\'y saisir des informations sensibles (mots de passe, données bancaires).</div>'
+    '</div>',
+    unsafe_allow_html=True
+)
