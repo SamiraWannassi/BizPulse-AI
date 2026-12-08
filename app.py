@@ -33,6 +33,7 @@ html, body, [class*="css"] {
     padding-bottom: 3rem !important;
 }
 
+/* ---------- Bandeau du haut ---------- */
 .top-announce {
     background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
     color: #ffffff;
@@ -40,13 +41,13 @@ html, body, [class*="css"] {
     font-weight: 500;
     padding: 11px 18px;
     border-radius: 13px;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
-    box-shadow: 0 4px 0 #172554, 0 8px 18px rgba(37, 99, 235, 0.2);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
 }
 
 .top-announce div, .top-announce span, .top-announce strong {
@@ -56,7 +57,7 @@ html, body, [class*="css"] {
 .tn-badge {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     background: rgba(255, 255, 255, 0.16);
     border: 1px solid rgba(255, 255, 255, 0.28);
     padding: 4px 11px;
@@ -65,6 +66,7 @@ html, body, [class*="css"] {
     font-weight: 700;
 }
 
+/* ---------- Sidebar ---------- */
 section[data-testid="stSidebar"] {
     background: #ffffff !important;
     border-right: 1px solid #cbd5e1 !important;
@@ -81,7 +83,6 @@ section[data-testid="stSidebar"] .block-container {
     border-radius: 13px;
     padding: 14px;
     margin-bottom: 16px;
-    box-shadow: 0 3px 0 #bfdbfe;
 }
 
 .brand-title {
@@ -107,68 +108,73 @@ section[data-testid="stSidebar"] .block-container {
     margin: 10px 0 10px 2px;
 }
 
+/* Boutons de la sidebar : alignés à gauche */
+section[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    margin-bottom: 6px !important;
+}
+
+/* Module INACTIF : discret (fond transparent) */
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"],
+section[data-testid="stSidebar"] button[kind="secondary"] {
+    background: transparent !important;
+    color: #334155 !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    font-weight: 600 !important;
+}
+
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"]:hover,
+section[data-testid="stSidebar"] button[kind="secondary"]:hover {
+    background: #eff6ff !important;
+    color: #1d4ed8 !important;
+    border: 1px solid #bfdbfe !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Module ACTIF : bleu plein */
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"],
+section[data-testid="stSidebar"] button[kind="primary"] {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border: 1px solid #1d4ed8 !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28) !important;
+    transform: none !important;
+}
+
+/* ---------- Boutons d'action (hors sidebar) : style plus sobre ---------- */
 .stButton > button,
 .stDownloadButton > button,
 [data-testid="stFormSubmitButton"] > button {
-    background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
+    background: #2563eb;
     color: #ffffff !important;
     border: 1px solid #1d4ed8 !important;
-    border-radius: 12px !important;
+    border-radius: 10px !important;
     font-weight: 700 !important;
     font-size: 14px !important;
-    padding: 0.6rem 1.2rem !important;
-    box-shadow: 0 4px 0 #1e40af, 0 8px 16px rgba(37, 99, 235, 0.22) !important;
-    transform: translateY(0px) !important;
-    transition: all 0.12s ease !important;
+    padding: 0.55rem 1.2rem !important;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22) !important;
+    transition: background 0.12s ease, box-shadow 0.12s ease !important;
 }
 
 .stButton > button:hover,
 .stDownloadButton > button:hover,
 [data-testid="stFormSubmitButton"] > button:hover {
-    background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%) !important;
+    background: #1d4ed8 !important;
     color: #ffffff !important;
-    transform: translateY(-2px) !important;
-    box-shadow: 0 6px 0 #1e40af, 0 12px 20px rgba(37, 99, 235, 0.28) !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3) !important;
 }
 
 .stButton > button:active,
 .stDownloadButton > button:active,
 [data-testid="stFormSubmitButton"] > button:active {
-    transform: translateY(3px) !important;
-    box-shadow: 0 1px 0 #1e40af, 0 3px 6px rgba(37, 99, 235, 0.2) !important;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25) !important;
 }
 
-section[data-testid="stSidebar"] .stButton > button {
-    width: 100%;
-    text-align: left !important;
-    justify-content: flex-start !important;
-    margin-bottom: 8px !important;
-}
-
-.sheet-header {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-top: 4px solid #2563eb;
-    border-radius: 15px;
-    padding: 20px 24px;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 0 #e2e8f0, 0 8px 20px rgba(15, 23, 42, 0.04);
-}
-
-.sheet-header h1 {
-    font-size: 25px;
-    font-weight: 800;
-    color: #0f172a !important;
-    margin: 0 0 6px 0;
-}
-
-.sheet-header p {
-    font-size: 14px;
-    font-weight: 500;
-    color: #334155 !important;
-    margin: 0;
-}
-
+/* ---------- Cartes, champs, onglets ---------- */
 [data-testid="stForm"], [data-testid="stMetric"] {
     background: #ffffff !important;
     border: 1px solid #cbd5e1 !important;
@@ -213,31 +219,23 @@ section[data-testid="stSidebar"] .stButton > button {
 </style>
 """, unsafe_allow_html=True)
 
+# Drapeau tunisien (SVG) : disque blanc, croissant rouge, étoile rouge visible
 TN_FLAG_SVG = (
-    '<svg width="22" height="15" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" style="border-radius:2px;vertical-align:middle;">'
+    '<svg width="28" height="19" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" '
+    'style="border-radius:3px;vertical-align:middle;">'
     '<rect width="30" height="20" fill="#E70013"/>'
-    '<circle cx="14.5" cy="10" r="6.2" fill="#FFFFFF"/>'
-    '<circle cx="16.2" cy="10" r="4.5" fill="#E70013"/>'
-    '<polygon points="18.2,7.6 18.7,9.2 20.4,9.2 19.0,10.2 19.5,11.8 18.2,10.8 16.9,11.8 17.4,10.2 16.0,9.2 17.7,9.2" fill="#E70013"/>'
+    '<circle cx="15" cy="10" r="6.5" fill="#FFFFFF"/>'
+    '<circle cx="14" cy="10" r="5" fill="#E70013"/>'
+    '<circle cx="15.4" cy="10" r="4" fill="#FFFFFF"/>'
+    '<polygon points="16,7.6 16.56,9.22 18.28,9.26 16.91,10.3 17.41,11.94 16,10.96 '
+    '14.59,11.94 15.09,10.3 13.72,9.26 15.44,9.22" fill="#E70013"/>'
     '</svg>'
 )
 
 MODULES = {
-    "crm": {
-        "nav": "🤝  Smart CRM & IA",
-        "title": "Smart CRM & AI Sales Assistant",
-        "desc": "Qualification rapide des prospects, suivi pipeline en DT et préparation d'offres et relances."
-    },
-    "data": {
-        "nav": "📊  Data Cleaner & SQL",
-        "title": "Smart Data Cleaner & SQL Assistant",
-        "desc": "Nettoyage de fichiers CSV/Excel et génération de requêtes SQL propres."
-    },
-    "ecom": {
-        "nav": "🛒  E-Commerce Hub",
-        "title": "E-Commerce Catalog & Pricing Hub",
-        "desc": "Calcul de rentabilité en DT, simulation de prix et fiches produits IA."
-    }
+    "crm": {"nav": "🤝  Smart CRM & IA"},
+    "data": {"nav": "📊  Data Cleaner & SQL"},
+    "ecom": {"nav": "🛒  E-Commerce Hub"},
 }
 
 with st.sidebar:
@@ -252,8 +250,12 @@ with st.sidebar:
 
     for key, info in MODULES.items():
         is_active = st.session_state.active_module == key
-        label = f"▸  {info['nav']}" if is_active else f"   {info['nav']}"
-        if st.button(label, key=f"blue_nav_{key}", use_container_width=True):
+        if st.button(
+            info["nav"],
+            key=f"nav_{key}",
+            use_container_width=True,
+            type="primary" if is_active else "secondary",
+        ):
             st.session_state.active_module = key
             st.rerun()
 
@@ -272,15 +274,8 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-current = MODULES[st.session_state.active_module]
-
-st.markdown(
-    f'<div class="sheet-header">'
-    f'<h1>{current["title"]}</h1>'
-    f'<p>{current["desc"]}</p>'
-    f'</div>',
-    unsafe_allow_html=True
-)
+# NB: le bloc "sheet-header" (titre + description) a été supprimé :
+# chaque module affiche déjà son propre titre, donc il apparaissait en double.
 
 if st.session_state.active_module == "crm":
     render_crm()
