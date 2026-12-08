@@ -4,7 +4,7 @@ from modules.data_sql_module import render_data_sql
 from modules.ecommerce_module import render_ecommerce
 
 st.set_page_config(
-    page_title="BizPulse AI — Enterprise Suite",
+    page_title="BizPulse AI — Odoo-Style Suite",
     page_icon="⚡",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -19,73 +19,25 @@ st.markdown("""
 
 html, body, [class*="css"] {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    color: #0f172a;
+    color: #111827;
 }
 
+/* Fond clair type ERP Odoo */
 .stApp {
-    background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 55%, #e2e8f0 100%);
-    color: #0f172a;
-}
-
-/* Ktiba wadh7a w m-dhahra fi kol blasa */
-h1, h2, h3, h4, p, label, span, div, .stMarkdown, .stCheckbox label {
-    color: #0f172a;
+    background: linear-gradient(180deg, #f9fafb 0%, #f3f4f6 100%);
+    color: #111827;
 }
 
 .block-container {
     max-width: 1220px;
-    padding-top: 1.2rem !important;
+    padding-top: 1.1rem !important;
     padding-bottom: 3rem !important;
 }
 
-/* Sidebar 3al isar wadh7a w m-nadhma */
-section[data-testid="stSidebar"] {
-    background: #ffffff !important;
-    border-right: 1px solid #cbd5e1 !important;
-}
-
-section[data-testid="stSidebar"] .block-container {
-    padding-top: 1.2rem !important;
-}
-
-.sidebar-brand {
-    background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%);
-    border: 1px solid #c7d2fe;
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 16px;
-    box-shadow: 0 4px 0 #c7d2fe;
-}
-
-.sidebar-brand-title {
-    font-size: 20px;
-    font-weight: 800;
-    color: #1e1b4b !important;
-    margin: 0;
-}
-
-.sidebar-brand-sub {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #475569 !important;
-    margin: 4px 0 0 0;
-}
-
-.sidebar-section-title {
-    font-size: 11.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #475569 !important;
-    margin: 12px 0 10px 2px;
-}
-
-/* Barre annonce el fouqaniya */
-.top-announce {
-    background: #0f172a;
-    color: #ffffff !important;
-    font-size: 13px;
-    font-weight: 500;
+/* Barre supérieure prune foncé type Odoo + touche Tunisie */
+.odoo-topbar {
+    background: linear-gradient(90deg, #714B67 0%, #583850 100%);
+    color: #ffffff;
     padding: 9px 18px;
     border-radius: 12px;
     margin-bottom: 18px;
@@ -94,38 +46,80 @@ section[data-testid="stSidebar"] .block-container {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
-    box-shadow: 0 4px 0 #020617;
+    box-shadow: 0 4px 0 #3f2639, 0 8px 18px rgba(113, 75, 103, 0.22);
 }
 
-.top-announce div, .top-announce span, .top-announce strong {
+.odoo-topbar div, .odoo-topbar span, .odoo-topbar strong {
     color: #ffffff !important;
 }
 
-.tn-badge {
+.tn-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     padding: 3px 10px;
     border-radius: 7px;
-    font-weight: 700;
     font-size: 12px;
-    color: #ffffff !important;
+    font-weight: 700;
 }
 
-/* Boutons 3D Pro (normal + actif) */
+/* Sidebar Odoo claire */
+section[data-testid="stSidebar"] {
+    background: #ffffff !important;
+    border-right: 1px solid #e5e7eb !important;
+}
+
+section[data-testid="stSidebar"] .block-container {
+    padding-top: 1.1rem !important;
+}
+
+.odoo-brand-box {
+    background: #faf7fa;
+    border: 1px solid #e7dce5;
+    border-left: 4px solid #714B67;
+    border-radius: 12px;
+    padding: 13px 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 0 #e7dce5;
+}
+
+.odoo-brand-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #583850 !important;
+    margin: 0;
+}
+
+.odoo-brand-sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4b5563 !important;
+    margin: 3px 0 0 0;
+}
+
+.odoo-nav-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #6b7280 !important;
+    margin: 10px 0 10px 2px;
+}
+
+/* Boutons 3D Pro style Odoo (Prune / Teal) */
 .stButton > button,
 .stDownloadButton > button,
 [data-testid="stFormSubmitButton"] > button {
-    background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%) !important;
+    background: linear-gradient(180deg, #875A7B 0%, #714B67 100%) !important;
     color: #ffffff !important;
-    border: 1px solid #1e40af !important;
-    border-radius: 12px !important;
+    border: 1px solid #583850 !important;
+    border-radius: 10px !important;
     font-weight: 700 !important;
     font-size: 14px !important;
-    padding: 0.6rem 1.2rem !important;
-    box-shadow: 0 4px 0 #1e3a8a, 0 8px 16px rgba(29, 78, 216, 0.22) !important;
+    padding: 0.58rem 1.15rem !important;
+    box-shadow: 0 4px 0 #472c40, 0 8px 16px rgba(113, 75, 103, 0.22) !important;
     transform: translateY(0px) !important;
     transition: all 0.12s ease !important;
 }
@@ -133,20 +127,19 @@ section[data-testid="stSidebar"] .block-container {
 .stButton > button:hover,
 .stDownloadButton > button:hover,
 [data-testid="stFormSubmitButton"] > button:hover {
-    background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%) !important;
+    background: linear-gradient(180deg, #966689 0%, #7c5271 100%) !important;
     color: #ffffff !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 6px 0 #1e3a8a, 0 12px 20px rgba(37, 99, 235, 0.28) !important;
+    box-shadow: 0 6px 0 #472c40, 0 12px 20px rgba(113, 75, 103, 0.28) !important;
 }
 
 .stButton > button:active,
 .stDownloadButton > button:active,
 [data-testid="stFormSubmitButton"] > button:active {
     transform: translateY(3px) !important;
-    box-shadow: 0 1px 0 #1e3a8a, 0 3px 6px rgba(29, 78, 216, 0.2) !important;
+    box-shadow: 0 1px 0 #472c40, 0 3px 6px rgba(113, 75, 103, 0.2) !important;
 }
 
-/* Boutons de navigation fel sidebar */
 section[data-testid="stSidebar"] .stButton > button {
     width: 100%;
     text-align: left !important;
@@ -154,71 +147,73 @@ section[data-testid="stSidebar"] .stButton > button {
     margin-bottom: 8px !important;
 }
 
-/* Header principal clair w m-nadhham */
-.module-header-card {
+/* Header fiche type formulaire Odoo */
+.odoo-sheet-header {
     background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 16px;
-    padding: 20px 24px;
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid #017e84;
+    border-radius: 14px;
+    padding: 18px 24px;
     margin-bottom: 18px;
-    box-shadow: 0 4px 0 #e2e8f0, 0 10px 24px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 3px 0 #e5e7eb, 0 8px 20px rgba(17, 24, 39, 0.04);
 }
 
-.module-header-card h1 {
-    font-size: 26px;
+.odoo-sheet-header h1 {
+    font-size: 25px;
     font-weight: 800;
-    color: #0f172a !important;
-    margin: 0 0 6px 0;
+    color: #111827 !important;
+    margin: 0 0 5px 0;
 }
 
-.module-header-card p {
-    font-size: 14.5px;
+.odoo-sheet-header p {
+    font-size: 14px;
     font-weight: 500;
-    color: #334155 !important;
+    color: #4b5563 !important;
     margin: 0;
 }
 
-/* Cartes formulaires, metrics, inputs */
+/* Cartes KPI / Formulaires / Inputs */
 [data-testid="stForm"], [data-testid="stMetric"] {
     background: #ffffff !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 15px !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 14px !important;
     padding: 16px 18px !important;
-    box-shadow: 0 3px 0 #e2e8f0, 0 6px 16px rgba(15, 23, 42, 0.04) !important;
+    box-shadow: 0 3px 0 #e5e7eb, 0 6px 14px rgba(17, 24, 39, 0.03) !important;
 }
 
 .stTextInput input, .stTextArea textarea, .stNumberInput input,
 .stSelectbox div[data-baseweb="select"] > div {
     background-color: #ffffff !important;
-    color: #0f172a !important;
-    border: 1.5px solid #94a3b8 !important;
-    border-radius: 10px !important;
-    font-weight: 500 !important;
+    color: #111827 !important;
+    border: 1.5px solid #d1d5db !important;
+    border-radius: 9px !important;
 }
 
 .stTextInput input:focus, .stTextArea textarea:focus {
-    border-color: #1d4ed8 !important;
-    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16) !important;
+    border-color: #714B67 !important;
+    box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.15) !important;
 }
 
+/* Onglets style Odoo */
 .stTabs [data-baseweb="tab-list"] {
-    gap: 8px;
-    background: #e2e8f0;
+    gap: 6px;
+    background: #ffffff;
     padding: 6px;
     border-radius: 12px;
+    border: 1px solid #e5e7eb;
 }
 
 .stTabs [data-baseweb="tab"] {
-    border-radius: 9px;
-    color: #1e293b !important;
+    border-radius: 8px;
+    color: #374151 !important;
     font-weight: 700;
     padding: 8px 16px;
 }
 
 .stTabs [aria-selected="true"] {
-    background: #ffffff !important;
-    color: #1d4ed8 !important;
-    box-shadow: 0 2px 0 #cbd5e1;
+    background: #f5eff4 !important;
+    color: #714B67 !important;
+    border-bottom: 2px solid #714B67 !important;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -237,46 +232,46 @@ MODULES = {
     "crm": {
         "nav": "🤝  Smart CRM & IA",
         "title": "Smart CRM & AI Sales Assistant",
-        "desc": "Analysez les demandes clients, qualifiez vos leads et générez des devis rapides."
+        "desc": "Qualification des prospects, suivi commercial et génération rapide de devis."
     },
     "data": {
         "nav": "📊  Data Cleaner & SQL",
         "title": "Smart Data Cleaner & SQL Assistant",
-        "desc": "Nettoyez vos fichiers CSV/Excel et générez des requêtes SQL en langage naturel."
+        "desc": "Nettoyage de fichiers CSV/Excel et génération de requêtes SQL propres."
     },
     "ecom": {
         "nav": "🛒  E-Commerce Hub",
         "title": "E-Commerce Catalog & Pricing Hub",
-        "desc": "Calculez vos marges en DT, simulez vos prix et rédigez des fiches produits."
+        "desc": "Calcul de rentabilité en DT, simulation de prix et fiches produits IA."
     }
 }
 
 with st.sidebar:
     st.markdown(
-        '<div class="sidebar-brand">'
-        '<p class="sidebar-brand-title">⚡ BizPulse AI</p>'
-        '<p class="sidebar-brand-sub">Suite B2B & Data • Tunisie</p>'
+        '<div class="odoo-brand-box">'
+        '<p class="odoo-brand-title">⚡ BizPulse AI</p>'
+        '<p class="odoo-brand-sub">ERP Modulaire • Tunisie</p>'
         '</div>',
         unsafe_allow_html=True
     )
-    st.markdown('<div class="sidebar-section-title">Les Modules</div>', unsafe_allow_html=True)
+    st.markdown('<div class="odoo-nav-label">Applications</div>', unsafe_allow_html=True)
 
     for key, info in MODULES.items():
         is_active = st.session_state.active_module == key
-        btn_text = f"✦  {info['nav']}" if is_active else info["nav"]
-        if st.button(btn_text, key=f"side_nav_{key}", use_container_width=True):
+        label = f"▸  {info['nav']}" if is_active else f"   {info['nav']}"
+        if st.button(label, key=f"odoo_nav_{key}", use_container_width=True):
             st.session_state.active_module = key
             st.rerun()
 
     st.divider()
-    st.markdown("**Statut système**")
-    st.success("● IA Gemini Connectée")
+    st.markdown("**État du service**")
+    st.success("● Moteur IA Actif")
 
 st.markdown(
-    f'<div class="top-announce">'
-    f'<div>⚡ <strong>BizPulse AI Suite</strong> — CRM Intelligent, Data &amp; SQL, E-Commerce</div>'
+    f'<div class="odoo-topbar">'
+    f'<div>⚡ <strong>BizPulse AI</strong> — Suite Métier CRM, Data &amp; E-Commerce</div>'
     f'<div style="display:flex;align-items:center;gap:12px;">'
-    f'<span class="tn-badge">{TN_FLAG_SVG} TN • FR / AR</span>'
+    f'<span class="tn-pill">{TN_FLAG_SVG} TN • FR / AR</span>'
     f'<span style="font-size:12px;">Devise : <strong>TND (DT)</strong></span>'
     f'</div>'
     f'</div>',
@@ -286,7 +281,7 @@ st.markdown(
 current = MODULES[st.session_state.active_module]
 
 st.markdown(
-    f'<div class="module-header-card">'
+    f'<div class="odoo-sheet-header">'
     f'<h1>{current["title"]}</h1>'
     f'<p>{current["desc"]}</p>'
     f'</div>',
