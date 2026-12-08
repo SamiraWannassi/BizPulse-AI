@@ -4,7 +4,7 @@ from modules.data_sql_module import render_data_sql
 from modules.ecommerce_module import render_ecommerce
 
 st.set_page_config(
-    page_title="BizPulse AI — Enterprise Suite",
+    page_title="BizPulse AI — Business Operations & Analytics Suite",
     page_icon="⚡",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -56,10 +56,10 @@ html, body, [class*="css"] {
 .tn-badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     background: rgba(255, 255, 255, 0.16);
     border: 1px solid rgba(255, 255, 255, 0.28);
-    padding: 4px 10px;
+    padding: 4px 11px;
     border-radius: 8px;
     font-size: 12px;
     font-weight: 700;
@@ -85,7 +85,7 @@ section[data-testid="stSidebar"] .block-container {
 }
 
 .brand-title {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 800;
     color: #1e3a8a !important;
     margin: 0;
@@ -214,11 +214,11 @@ section[data-testid="stSidebar"] .stButton > button {
 """, unsafe_allow_html=True)
 
 TN_FLAG_SVG = (
-    '<svg width="20" height="14" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" style="border-radius:2px;vertical-align:middle;">'
+    '<svg width="22" height="15" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" style="border-radius:2px;vertical-align:middle;">'
     '<rect width="30" height="20" fill="#E70013"/>'
-    '<circle cx="14.5" cy="10" r="5.2" fill="#FFFFFF"/>'
-    '<circle cx="15.7" cy="10" r="3.9" fill="#E70013"/>'
-    '<polygon points="17.6,7.8 18.1,9.3 19.7,9.3 18.4,10.2 18.9,11.7 17.6,10.8 16.3,11.7 16.8,10.2 15.5,9.3 17.1,9.3" fill="#E70013"/>'
+    '<circle cx="14.5" cy="10" r="6.2" fill="#FFFFFF"/>'
+    '<circle cx="16.2" cy="10" r="4.5" fill="#E70013"/>'
+    '<polygon points="18.2,7.6 18.7,9.2 20.4,9.2 19.0,10.2 19.5,11.8 18.2,10.8 16.9,11.8 17.4,10.2 16.0,9.2 17.7,9.2" fill="#E70013"/>'
     '</svg>'
 )
 
@@ -244,7 +244,7 @@ with st.sidebar:
     st.markdown(
         '<div class="brand-card">'
         '<p class="brand-title">⚡ BizPulse AI</p>'
-        '<p class="brand-sub">Suite B2B & Data • Tunisie</p>'
+        '<p class="brand-sub">Business & Data Suite</p>'
         '</div>',
         unsafe_allow_html=True
     )
@@ -263,10 +263,10 @@ with st.sidebar:
 
 st.markdown(
     f'<div class="top-announce">'
-    f'<div>⚡ <strong>BizPulse AI Suite</strong> — Qualification Prospects, Data &amp; SQL, E-Commerce</div>'
-    f'<div style="display:flex;align-items:center;gap:12px;">'
-    f'<span class="tn-badge">{TN_FLAG_SVG} TN • FR / AR</span>'
-    f'<span style="font-size:12px;">Devise : <strong>TND (DT)</strong></span>'
+    f'<div>⚡ <strong>BizPulse AI</strong> — Business Operations &amp; Analytics Suite</div>'
+    f'<div style="display:flex;align-items:center;gap:10px;">'
+    f'<span class="tn-badge">{TN_FLAG_SVG} Tunisie • FR / AR</span>'
+    f'<span style="font-size:12px;"><strong>TND (DT)</strong></span>'
     f'</div>'
     f'</div>',
     unsafe_allow_html=True
