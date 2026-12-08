@@ -6,8 +6,6 @@ BizPulse AI brings three everyday business tools together in a single Streamlit 
 
 🔗 **Live demo:** https://bizpulse-ai-nvzcuhvrahfsgl3k5i9dvt.streamlit.app
 
-<!-- Add a screenshot here: ![BizPulse AI](docs/screenshot-crm.png) -->
-
 ---
 
 ## Modules
@@ -59,7 +57,7 @@ BizPulse-AI/
 ## Run it locally
 
 ```bash
-git clone https://github.com/<your-username>/BizPulse-AI.git
+git clone https://github.com/SamiraWannassi/BizPulse-AI.git
 cd BizPulse-AI
 pip install -r requirements.txt
 ```
@@ -107,6 +105,6 @@ Without a key the app still runs: lead scoring falls back to a rule-based score,
 
 ## Author
 
-Built by **<Your name>** · [LinkedIn](https://www.linkedin.com/in/samira-wannassi-268651371/) · [GitHub](https://github.com/SamiraWannassi)
+Built by **Samira Wannassi** · [LinkedIn](https://www.linkedin.com/in/samira-wannassi-268651371/) · [GitHub](https://github.com/SamiraWannassi)
 
 Feedback and ideas are welcome: open an issue.
