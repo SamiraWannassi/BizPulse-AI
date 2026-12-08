@@ -1,6 +1,5 @@
 import io
 import json
-import os
 import re
 import unicodedata
 import warnings
@@ -8,10 +7,8 @@ import warnings
 import numpy as np
 import pandas as pd
 import streamlit as st
-from google import genai
-from google.genai import types
 
-MODEL = "gemini-2.5-flash"
+from modules.ai_utils import AIError, generate
 
 PHONE_HINTS = ("tel", "phone", "mobile", "gsm", "whatsapp", "portable")
 AMOUNT_HINTS = ("montant", "prix", "budget", "total", "tarif", "cout", "coût", "salaire", "amount", "price")
@@ -25,13 +22,6 @@ DEFAULT_SCHEMA = "clients(id, nom, email, ville)\ncommandes(id, client_id, monta
 
 
 # ------------------------------------------------------------------ Outils généraux
-def get_gemini_client():
-    api_key = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
-    if not api_key:
-        return None
-    return genai.Client(api_key=api_key)
-
-
 @st.cache_data(show_spinner=False, ttl=1800)  # les fichiers importés sont retirés du cache après 30 min
 def load_file(data: bytes, filename: str) -> pd.DataFrame:
     if filename.lower().endswith(".csv"):
@@ -423,10 +413,7 @@ def render_sql_tab():
     dialect = st.selectbox("Dialecte SQL", ["PostgreSQL", "MySQL", "SQL Server", "SQLite"])
 
     if st.button("Générer la requête SQL"):
-        client = get_gemini_client()
-        if not client:
-            st.error("Clé GEMINI_API_KEY manquante dans les Secrets Streamlit.")
-        elif not question.strip():
+        if not question.strip():
             st.warning("Veuillez saisir votre question.")
         else:
             with st.spinner("Génération de la requête SQL..."):
@@ -440,20 +427,15 @@ def render_sql_tab():
                     '- "attention" : un point de vigilance si nécessaire (hypothèse faite, colonne manquante), sinon chaîne vide'
                 )
                 try:
-                    res = client.models.generate_content(
-                        model=MODEL,
-                        contents=prompt,
-                        config=types.GenerateContentConfig(response_mime_type="application/json"),
-                    )
-                    sql, explication, attention = parse_sql_response(res.text)
+                    sql, explication, attention = parse_sql_response(generate(prompt, json_mode=True))
                     st.session_state.sql_last = {"question": question.strip(), "sql": sql,
                                                  "explication": explication, "attention": attention,
                                                  "dialect": dialect}
                     history = st.session_state.get("sql_history", [])
                     history.insert(0, st.session_state.sql_last)
                     st.session_state.sql_history = history[:5]
-                except Exception as e:
-                    st.error(f"Erreur API Gemini : {e}")
+                except AIError as e:
+                    st.error(str(e))
 
     last = st.session_state.get("sql_last")
     if last:
